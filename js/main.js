@@ -1,9 +1,9 @@
 /* ===== Site config: edit once, updates every page ===== */
 const SITE = {
-  name: "Garrett",                  // <- replace with your name
+  name: "Garrett Taylor",                  
   tagline: "Data strategy, analytics & data engineering",
   email: "hello@example.com",        // <- replace
-  linkedin: "https://www.linkedin.com/in/your-profile", // <- replace
+  linkedin: "https://www.linkedin.com/in/garrettftaylor",
   bookingUrl: "#",                   // <- Calendly or similar
   nav: [
     ["index.html", "Home"], ["services.html", "Services"],
