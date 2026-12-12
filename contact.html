@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Book a discovery call</title>
+<meta name="description" content="Book a discovery call or send a message about your data strategy, analytics or engineering needs.">
+<meta property="og:title" content="Contact | Book a discovery call">
+<meta property="og:description" content="Book a discovery call or send a message about your data strategy, analytics or engineering needs.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="contact.html">
+<main id="main">
+<section class="page-head"><div class="container"><h1>Let's talk</h1>
+  <p class="lede">Tell me what you're working on. I reply within one business day.</p></div></section>
+<section class="section"><div class="container grid-3" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+  <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <label>Name<input name="name" required autocomplete="name"></label>
+    <label>Work email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Company<input name="company" autocomplete="organization"></label>
+    <label>What do you need help with?
+      <select name="topic"><option>Data strategy</option><option>Analytics & BI</option><option>Data engineering</option><option>Not sure yet</option></select></label>
+    <label>Message<textarea name="message"></textarea></label>
+    <button class="btn" type="submit">Send message</button>
+  </form>
+  <div>
+    <h2>Prefer to book directly?</h2>
+    <p>Pick a time for a 30-minute discovery call.</p>
+    <a class="btn" data-site="booking" href="#">Choose a time</a>
+    <p style="margin-top:1.5rem">Or email <a data-site="email" href="#"></a></p>
+    <p class="placeholder">Placeholders: create a Formspree form and paste its ID above; add your Calendly link in js/main.js.</p>
+  </div>
+</div></section>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>
