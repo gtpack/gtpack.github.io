@@ -118,15 +118,23 @@ body.home .site-footer{display:none}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #halftone.ready{opacity:1}
 
-/* Frosted glass over roughly the upper-left two thirds, fading out softly toward the lower right */
+/* Frosted glass over the whole page, except a clear circle around "Learn more" */
 .glass{position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(135deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.1) 55%,rgba(255,255,255,.03) 100%);
-  -webkit-backdrop-filter:blur(7px) saturate(1.2);backdrop-filter:blur(7px) saturate(1.2);
-  -webkit-mask-image:radial-gradient(ellipse 92% 98% at 0% 0%,#000 42%,rgba(0,0,0,.65) 68%,transparent 100%);
-          mask-image:radial-gradient(ellipse 92% 98% at 0% 0%,#000 42%,rgba(0,0,0,.65) 68%,transparent 100%)}
+  background:linear-gradient(135deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.1) 100%);
+  -webkit-backdrop-filter:blur(2.5px) saturate(1.15);backdrop-filter:blur(2.5px) saturate(1.15);
+  /* two masks combined: a clear circle at "Learn more", and full glass up to just before the button, then a fade to clear on the right */
+  -webkit-mask-image:radial-gradient(circle at 66.667% 50%,transparent 0,transparent 74px,#000 108px),
+    linear-gradient(to right,#000 0,#000 calc(66.667% - 110px),rgba(0,0,0,.5) calc(83% - 40px),transparent 100%);
+  -webkit-mask-composite:source-in;
+          mask-image:radial-gradient(circle at 66.667% 50%,transparent 0,transparent 74px,#000 108px),
+    linear-gradient(to right,#000 0,#000 calc(66.667% - 110px),rgba(0,0,0,.5) calc(83% - 40px),transparent 100%);
+          mask-composite:intersect}
 @media (prefers-reduced-transparency:reduce){.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.88)}}
 
 /* Intro text, upper left, aligned with the logo */
 .intro{position:fixed;left:0;right:0;top:calc(68px + 5vh);z-index:2;pointer-events:none}
 .intro h1{margin:0;font-family:var(--font-display);font-weight:700;color:var(--brand);text-transform:uppercase;
   font-size:clamp(3.4rem,9vw,8.5rem);line-height:.95;letter-spacing:-.025em;text-align:left}
+
+/* While the dots burst, the headline and button fade out */
+body.leaving .intro,body.leaving .learn-more{opacity:0;transition:opacity .4s ease .35s}
