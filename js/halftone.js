@@ -34,9 +34,19 @@
   // They start at opposite spots and travel in opposite directions.
   const ang0 = Math.random() * 6.2832;
   const BALLS = [
-    { R: 260, speed: 45, ang: ang0,          grow: true,  x: null, y: null },
-    { R: 260, speed: 45, ang: ang0 + Math.PI, grow: false, x: null, y: null }
+    { R: 260, speed: 55, ang: ang0,           grow: true,  x: null, y: null },
+    { R: 260, speed: 55, ang: ang0 + Math.PI, grow: false, x: null, y: null }
   ];
+  // Three more, each with its own size, speed, start point and heading
+  const rnd = (lo, hi) => lo + Math.random() * (hi - lo);
+  BALLS.push(
+    { R: 210, speed: 62, ang: rnd(0, 6.2832), grow: true,  x: null, y: null },
+    { R: 300, speed: 50, ang: rnd(0, 6.2832), grow: false, x: null, y: null },
+    { R: 230, speed: 58, ang: rnd(0, 6.2832), grow: true,  x: null, y: null }
+  );
+
+  const BOOM_MS = 950;       // length of the click burst before the next page opens
+  let boom = 0;              // timestamp when the burst started (0 = not bursting)
 
   let w, h, dpr, bx, by, br, n, hx, hy, hr, ox, oy, vx, vy;
   const mouse = { x: -999, y: -999, on: false };
@@ -51,6 +61,7 @@
     if (BALLS[0].x === null) {
       BALLS[0].x = w * (0.2 + Math.random() * 0.6); BALLS[0].y = 120 + (h - 240) * Math.random();
       BALLS[1].x = w - BALLS[0].x; BALLS[1].y = h - BALLS[0].y + 68 - 0;   // opposite side of the screen
+      for (const B of BALLS.slice(2)) { B.x = rnd(0.1, 0.9) * w; B.y = 120 + (h - 240) * Math.random(); }
     }
     for (const B of BALLS) { B.x = Math.min(w, B.x); B.y = Math.min(h - 40, Math.max(120, B.y)); }
     const r = btn.getBoundingClientRect();
@@ -96,6 +107,10 @@
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
+    // Click burst: dots rush outward from the button and swell as if flying at the viewer, then fade
+    const p = boom ? Math.min(1, (performance.now() - boom) / BOOM_MS) : 0;
+    const E = 5.5 * Math.pow(p, 2.2);
+    ctx.globalAlpha = 1 - smooth(0.6, 1, p);
     ctx.beginPath();
     for (let i = 0; i < n; i++) {
       let px = hx[i] + ox[i], py = hy[i] + oy[i];
@@ -124,6 +139,13 @@
       let r = base * (1 - Math.min(0.55, disp / 300));
       r *= smooth(br + 6, br + 30, Math.hypot(px - bx, py - by));   // keep the button clear
       r -= 0.25; if (r < 0.15) continue;      // dots shrink smoothly to nothing
+      if (p > 0) {
+        const ddx = px - bx, ddy = py - by, dd = Math.hypot(ddx, ddy);
+        const v = ((i * 2654435761) >>> 0) / 4294967296;                  // steady per-dot variety
+        const sc = 1 + E * (0.4 + 0.6 * v) * (1 + 2.2 * Math.exp(-dd / 220));   // nearest dots rush the most
+        px = bx + ddx * sc; py = by + ddy * sc; r *= sc;
+        if (px < -r || px > w + r || py < -r || py > h + r) continue;
+      }
       ctx.moveTo(px + r, py); ctx.arc(px, py, r, 0, 6.2832);
     }
     ctx.fill();
@@ -147,6 +169,14 @@
   addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; });
   document.documentElement.addEventListener("mouseleave", () => { mouse.on = false; });
   addEventListener("pointerup", e => { if (e.pointerType !== "mouse") mouse.on = false; });
+  btn.addEventListener("click", e => {
+    if (reduce || boom || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // normal link behavior
+    e.preventDefault();
+    boom = performance.now(); mouse.on = false;
+    document.body.classList.add("leaving");
+    setTimeout(() => { location.href = btn.href; }, BOOM_MS + 60);
+  });
+  addEventListener("pageshow", e => { if (e.persisted) { boom = 0; document.body.classList.remove("leaving"); } });
   addEventListener("resize", build);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && !reduce) requestAnimationFrame(loop); });
   document.fonts?.ready.then(build);
