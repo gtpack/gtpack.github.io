@@ -34,23 +34,34 @@
   // They start at opposite spots and travel in opposite directions.
   const ang0 = Math.random() * 6.2832;
   const BALLS = [
-    { R: 260, speed: 55, ang: ang0,           grow: true,  x: null, y: null },
-    { R: 260, speed: 55, ang: ang0 + Math.PI, grow: false, x: null, y: null }
+    { R: 300, speed: 55, ang: ang0,           grow: true,  x: null, y: null },
+    { R: 210, speed: 55, ang: ang0 + Math.PI, grow: false, x: null, y: null }
   ];
   // Three more, each with its own size, speed, start point and heading
   const rnd = (lo, hi) => lo + Math.random() * (hi - lo);
   BALLS.push(
-    { R: 210, speed: 62, ang: rnd(0, 6.2832), grow: true,  x: null, y: null },
-    { R: 300, speed: 50, ang: rnd(0, 6.2832), grow: false, x: null, y: null },
+    { R: 500, speed: 80, ang: rnd(0, 6.2832), grow: true,  x: null, y: null },
     { R: 230, speed: 58, ang: rnd(0, 6.2832), grow: true,  x: null, y: null }
   );
 
   const BOOM_MS = 950;       // length of the click burst before the next page opens
   let boom = 0;              // timestamp when the burst started (0 = not bursting)
 
-  let w, h, dpr, bx, by, br, n, hx, hy, hr, ox, oy, vx, vy;
+  let w, h, dpr, bx, by, br, n, hx, hy, hr, ox, oy, vx, vy, qz;
   const mouse = { x: -999, y: -999, on: false };
   const smooth = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+  // The round button follows the copy box: beside it on wide screens (never left of the two-thirds mark), below it on narrow ones
+  function placeButton() {
+    const cp = document.querySelector(".hero-copy");
+    if (!cp) return;
+    const q = cp.getBoundingClientRect(), R = btn.offsetWidth / 2 || 64;
+    let x, y;
+    if (innerWidth > 900) { x = Math.min(Math.max(innerWidth * 2 / 3, q.right + R + 70), innerWidth - R - 24); y = q.top + q.height / 2; }
+    else { x = innerWidth / 2; y = Math.min(q.bottom + R + 36, innerHeight - R - 24); }
+    btn.style.left = x + "px"; btn.style.top = y + "px";
+    document.documentElement.style.setProperty("--bx", x + "px"); document.documentElement.style.setProperty("--by", y + "px");
+  }
 
   function build() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -64,6 +75,7 @@
       for (const B of BALLS.slice(2)) { B.x = rnd(0.1, 0.9) * w; B.y = 120 + (h - 240) * Math.random(); }
     }
     for (const B of BALLS) { B.x = Math.min(w, B.x); B.y = Math.min(h - 40, Math.max(120, B.y)); }
+    placeButton();
     const r = btn.getBoundingClientRect();
     bx = r.left + r.width / 2; by = r.top + r.height / 2; br = r.width / 2 + 6;
 
@@ -101,6 +113,13 @@
     hx = new Float32Array(n); hy = new Float32Array(n); hr = new Float32Array(n);
     ox = new Float32Array(n); oy = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
     for (let i = 0; i < n; i++) { hx[i] = pts[i * 3]; hy[i] = pts[i * 3 + 1]; hr[i] = pts[i * 3 + 2]; }
+    // quiet zone: dots calm down behind the headline and copy so the text stays easy to read
+    const cp = document.querySelector(".hero-copy"), q = cp ? cp.getBoundingClientRect() : null;
+    qz = new Float32Array(n).fill(1);
+    if (q && q.width) for (let i = 0; i < n; i++) {
+      const dx = Math.max(q.left - 24 - hx[i], 0, hx[i] - (q.right + 24)), dy = Math.max(q.top - 24 - hy[i], 0, hy[i] - (q.bottom + 24));
+      qz[i] = smooth(0, 110, Math.hypot(dx, dy));
+    }
     draw();
     requestAnimationFrame(() => canvas.classList.add("ready"));
   }
@@ -136,6 +155,7 @@
         }
       }
       const disp = Math.hypot(ox[i], oy[i]);
+      base = MIN_R + (base - MIN_R) * qz[i];
       let r = base * (1 - Math.min(0.55, disp / 300));
       r *= smooth(br + 6, br + 30, Math.hypot(px - bx, py - by));   // keep the button clear
       r -= 0.25; if (r < 0.15) continue;      // dots shrink smoothly to nothing
@@ -178,6 +198,9 @@
   });
   addEventListener("pageshow", e => { if (e.persisted) { boom = 0; document.body.classList.remove("leaving"); } });
   addEventListener("resize", build);
+  let rq = 0;   // rebuild whenever the copy box changes size (wrapping, font load, window resize)
+  const cpBox = document.querySelector(".hero-copy");
+  if (cpBox && "ResizeObserver" in window) new ResizeObserver(() => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; build(); }); }).observe(cpBox);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && !reduce) requestAnimationFrame(loop); });
   document.fonts?.ready.then(build);
   build();

@@ -3,26 +3,203 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About | Data consultant</title>
-<meta name="description" content="Background, experience and how I work with small and mid-size companies.">
-<meta property="og:title" content="About | Data consultant">
-<meta property="og:description" content="Background, experience and how I work with small and mid-size companies.">
+<title>About Garrett Taylor | Data Strategy, Analytics &amp; Engineering</title>
+<meta name="description" content="Meet Garrett Taylor, a PMP-certified solutions lead working across data strategy, analytics, and engineering.">
+<meta property="og:title" content="About Garrett Taylor | Data Strategy, Analytics &amp; Engineering">
+<meta property="og:description" content="A business-minded technology leader focused on turning complex operational challenges into practical data solutions.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="css/styles.css">
+<style>
+/* Page-specific styles; the site's shared navigation, footer and typography remain intact. */
+.about-page { --about-line: color-mix(in srgb, currentColor 16%, transparent); }
+.about-page .about-hero { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr); gap:clamp(2rem,6vw,5rem); align-items:center; }
+.about-page .about-kicker { text-transform:uppercase; letter-spacing:.13em; font-size:.76rem; font-weight:700; opacity:.7; }
+.about-page .about-hero h1 { font-size:clamp(2.7rem,7vw,5.6rem); line-height:.98; letter-spacing:-.055em; margin:.8rem 0 1.25rem; }
+.about-page .about-hero h1 span { display:block; opacity:.62; }
+.about-page .about-intro { max-width:690px; font-size:clamp(1.05rem,1.7vw,1.25rem); line-height:1.7; }
+.about-page .about-aside { border:1px solid var(--about-line); border-radius:18px; padding:1.5rem; }
+.about-page .about-aside-label { font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; opacity:.65; margin-bottom:.4rem; }
+.about-page .about-aside-value { font-size:1.05rem; font-weight:650; margin-bottom:1.2rem; }
+.about-page .about-aside-value:last-child { margin-bottom:0; }
+.about-page .about-section-head { max-width:760px; margin-bottom:2rem; }
+.about-page .about-section-head p { max-width:680px; opacity:.78; line-height:1.7; }
+.about-page .about-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+.about-page .about-card { border:1px solid var(--about-line); border-radius:16px; padding:1.4rem; }
+.about-page .about-card h3 { margin-top:0; }
+.about-page .timeline { border-left:1px solid var(--about-line); margin-left:.45rem; padding-left:1.5rem; }
+.about-page .timeline-item { position:relative; padding:0 0 1.6rem; }
+.about-page .timeline-item:last-child { padding-bottom:0; }
+.about-page .timeline-item:before { content:""; position:absolute; width:10px; height:10px; border-radius:50%; background:currentColor; left:-1.84rem; top:.38rem; }
+.about-page .timeline-meta { font-size:.83rem; opacity:.68; margin-bottom:.35rem; }
+.about-page .timeline h3 { margin:.15rem 0; }
+.about-page .timeline-company { font-weight:650; margin-bottom:.6rem; }
+.about-page details { border-top:1px solid var(--about-line); padding:.8rem 0; }
+.about-page details:last-child { border-bottom:1px solid var(--about-line); }
+.about-page summary { cursor:pointer; font-weight:650; list-style:none; display:flex; justify-content:space-between; gap:1rem; }
+.about-page summary::-webkit-details-marker { display:none; }
+.about-page summary:after { content:"+"; opacity:.65; font-size:1.2rem; line-height:1; }
+.about-page details[open] summary:after { content:"−"; }
+.about-page details ul { margin:.8rem 0 .2rem; padding-left:1.2rem; line-height:1.7; }
+.about-page .skill-list { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1rem; }
+.about-page .skill-list span { border:1px solid var(--about-line); border-radius:999px; padding:.42rem .75rem; font-size:.86rem; }
+.about-page .about-cta { border:1px solid var(--about-line); border-radius:18px; padding:clamp(1.5rem,4vw,3rem); }
+.about-page .about-cta p { max-width:650px; opacity:.8; }
+@media (max-width:760px) {
+  .about-page .about-hero, .about-page .about-columns { grid-template-columns:1fr; }
+  .about-page .about-aside { max-width:100%; }
+}
+</style>
 </head>
 <body data-page="about.html">
-<main id="main">
-<section class="page-head"><div class="container"><h1>About <span data-site="name"></span></h1>
-  <p class="lede">A short, human summary of who you are and why clients trust you.</p></div></section>
-<section class="section"><div class="container">
-  <div class="placeholder">Placeholder: add your background, years of experience, industries served, certifications and a photo.</div>
-  <h2 style="margin-top:2.5rem">Principles I work by</h2>
-  <div class="rows">
-    <div class="row"><h3>Business first</h3><p>Every dataset and dashboard should answer a question someone is asking.</p></div>
-    <div class="row"><h3>Right-sized</h3><p>Simple tools for simple problems. No over-engineering.</p></div>
-    <div class="row"><h3>Hand-off ready</h3><p>Your team should understand and own what I build.</p></div>
-  </div>
-</div></section>
+<main id="main" class="about-page">
+
+  <section class="page-head">
+    <div class="container about-hero">
+      <div>
+        <h1>Hej, I'm Garrett!</h1>
+        <h2><span>I've built a career connecting business and data.</span></h2>
+        <p class="about-intro">I'm a currently a technical project manager and solutions lead working with a fortune global 500 company realize their data strategy goals. I enjoy taking complicated business problems, leading and engineering data solutions, and helping teams turn that insight into operational achievements.</p>
+        <p class="about-intro">Over the past seven years, I've worked across healthcare, manufacturing, financial services, and technology—building analytical tools, improving operations, and leading projects that drive impact and realized value.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="about-section-head">
+        <h2>My experience across business, analytics, and technology.</h2>
+        <p>My career has moved from financial controls and audit into operational analytics, data products, and solutions leadership. Each step has given me a different perspective on how organizations use information to make decisions.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item">
+          <p class="timeline-meta">August 2026 – Present · Cambridge, MA</p>
+          <h3>Solutions Lead</h3>
+          <p class="timeline-company">Philips</p>
+          <details>
+            <summary>Selected responsibilities and impact</summary>
+            <ul>
+              <li>Direct server migration and data engineering projects in coordination with a Lean Six Sigma initiative.</li>
+              <li>Oversee a software development project with a $120M budget impact.</li>
+              <li>Own and maintain Power BI dashboards, Databricks tables and views, and software.</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="timeline-item">
+          <p class="timeline-meta">September 2024 – August 2026 · Somerville, MA</p>
+          <h3>Analytics Product Manager</h3>
+          <p class="timeline-company">Mass General Brigham</p>
+          <details>
+            <summary>Selected responsibilities and impact</summary>
+            <ul>
+              <li>Automated more than 100 manual reports.</li>
+              <li>Provided oversight and managed project plans for internal business intelligence products.</li>
+              <li>Managed a cross-functional team of analysts.</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="timeline-item">
+          <p class="timeline-meta">Prior role · Mass General Brigham</p>
+          <h3>Senior Data Analyst</h3>
+          <p class="timeline-company">Analytics, reporting, and data quality</p>
+          <details>
+            <summary>Selected responsibilities and impact</summary>
+            <ul>
+              <li>Created a volume model that identified reporting discrepancies, informed recommended changes to reportable numbers, and supported management through the restatement process.</li>
+              <li>Built complex SQL queries for business questions and project monitoring.</li>
+              <li>Standardized code validation and audit processes, reducing validation time by 20 hours.</li>
+              <li>Developed queries used in ETL pipelines, performed engineering code reviews, and mentored junior staff.</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="timeline-item">
+          <p class="timeline-meta">May 2022 – September 2024 · Greenville, NC</p>
+          <h3>Senior Operations Analyst | Operations Project Manager</h3>
+          <p class="timeline-company">ECU Health</p>
+          <details>
+            <summary>Selected responsibilities and impact</summary>
+            <ul>
+              <li>Developed cost-saving measures and go/no-go analytics that contributed to $17M in savings in FY23.</li>
+              <li>Managed the onboarding of eight hospitals into the operating framework, resulting in a 150% increase in transfer center volume.</li>
+              <li>Developed KPIs for executive and physician leaders; variance analysis contributed to a 40% increase in operating efficiency.</li>
+              <li>Managed two part-time staff.</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="timeline-item">
+          <p class="timeline-meta">June 2021 – May 2022 · Raleigh, NC</p>
+          <h3>Internal Auditor II</h3>
+          <p class="timeline-company">Martin Marietta</p>
+          <details>
+            <summary>Selected responsibilities</summary>
+            <ul>
+              <li>Led audits providing assurance over internal controls for financial reporting across 16 locations nationwide.</li>
+              <li>Led SOX testing and managed junior staff.</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="timeline-item">
+          <p class="timeline-meta">March 2020 – June 2021 · Durham, NC</p>
+          <h3>Internal Auditor I | Audit Analytics Lead</h3>
+          <p class="timeline-company">Cree | Wolfspeed</p>
+          <details>
+            <summary>Selected responsibilities and impact</summary>
+            <ul>
+              <li>Developed analytics strategy and policies for audit engagements using Excel, VBA, Tableau, and Alteryx.</li>
+              <li>Performed revenue analysis that supported implementation of a new contract standard and verification of U.S. GAAP compliance.</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="timeline-item">
+          <p class="timeline-meta">July 2019 – March 2020 · Raleigh, NC</p>
+          <h3>Audit Associate</h3>
+          <p class="timeline-company">KPMG LLP</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-section-head">
+        <h2>A foundation in business, risk, and continuous improvement.</h2>
+      </div>
+      <div class="about-columns">
+        <article class="about-card">
+          <h3>Education</h3>
+          <p><strong>North Carolina State University</strong><br>M.S. Accounting, Enterprise Risk Management<br><span class="timeline-meta">2018–2019</span></p>
+          <p><strong>East Carolina University</strong><br>B.S. Business Administration, Accounting<br><span class="timeline-meta">2014–2018</span></p>
+        </article>
+        <article class="about-card">
+          <h3>Certifications &amp; recognition</h3>
+          <p><strong>Project Management Professional (PMP)</strong></p>
+          <p><strong>Lean Six Sigma Green Belt</strong></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-cta">
+        <p class="about-kicker">What's next</p>
+        <h2>Have a business problem worth solving?</h2>
+        <p>I'm interested in thoughtful conversations about data, technology, and the opportunities to make organizations work better. Take a look at the projects I've worked on, or get in touch.</p>
+        <div class="btns">
+          <a class="btn" href="case-studies.html">Explore case studies</a>
+          <a class="btn btn--ghost" href="contact.html">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 <script src="js/main.js"></script>
 </body>
