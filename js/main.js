@@ -3,10 +3,10 @@ const SITE = {
   name: "Garrett",                  // <- replace with your name
   tagline: "Data strategy, analytics & data engineering",
   email: "hello@example.com",        // <- replace
-  linkedin: "https://www.linkedin.com/in/your-profile", // <- replace
+  linkedin: "https://www.linkedin.com/in/garrettftaylor", // <- replace
   bookingUrl: "#",                   // <- Calendly or similar
   nav: [
-    ["index.html", "Home"], ["services.html", "Services"],
+    ["index.html", "Home"],
     ["case-studies.html", "Case studies"], ["about.html", "About"]
   ]
 };
