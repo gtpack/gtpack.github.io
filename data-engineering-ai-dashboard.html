@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue Reporting Automation | Garrett</title>
+<meta name="description" content="From several days of manual spreadsheet work each month to a report that builds itself.">
+<meta property="og:title" content="Revenue Reporting Automation | Garrett">
+<meta property="og:description" content="From several days of manual spreadsheet work each month to a report that builds itself.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+.lineage{--ink:#14232b;--muted:#51636c;--line:#cfd9de;--surface:#fff;--stage:#f5f8fa;--bronze:#a8693a;--silver:#7d8b94;--gold:#b8921a;--link:#0b5c7a;
+  margin:1.5rem 0 2.5rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;color:var(--ink);font-size:16px;line-height:1.5;text-align:left}
+.lineage *{box-sizing:border-box}
+.lineage .lin-intro{margin:0 0 14px;color:var(--muted);max-width:none}
+.lineage .lin-stage{background:var(--stage);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.lineage svg{display:block;width:100%;min-width:980px;height:auto;max-width:none}
+.lineage svg text{font-family:inherit;fill:var(--ink);pointer-events:none}
+.lineage svg .mut{fill:var(--muted)}
+.lineage .hd{font-family:inherit;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.lineage .node{cursor:pointer;transition:opacity .2s}
+.lineage .node:focus-visible .box{stroke:var(--gold);stroke-width:3}
+.lineage .node:hover .box,.lineage .node.sel .box{stroke-width:3}
+.lineage .edge{transition:opacity .2s,stroke .2s}
+.lineage .lin-bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:16px 0}
+.lineage .lin-btn{font:inherit;font-weight:600;font-size:15px;line-height:1.2;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:6px;padding:9px 16px;cursor:pointer;width:auto;height:auto;margin:0;text-transform:none;letter-spacing:normal}
+.lineage .lin-btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.lineage .lin-btn:focus-visible,.lineage input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lineage label{display:flex;gap:10px;align-items:center;color:var(--muted);margin:0}
+.lineage .lin-key{display:flex;gap:18px;color:var(--muted);font-size:14px;flex-wrap:wrap}
+.lineage .lin-key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.lineage .lin-info{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:6px;padding:16px 20px;min-height:104px}
+.lineage .lin-title{font-size:20px;font-weight:700;line-height:1.2;margin:0 0 2px}
+.lineage .lin-info code{display:block;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:var(--muted);margin-bottom:8px;background:none;padding:0}
+.lineage .lin-info p{margin:6px 0;color:var(--muted);font-size:inherit;max-width:none}
+.lineage .lin-info b{color:var(--ink)}
+.lineage .lin-tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;padding:0;list-style:none}
+.lineage .lin-tags li{border:1px solid var(--line);border-radius:99px;padding:1px 11px;font-size:13.5px;color:var(--muted);font-family:ui-monospace,Menlo,monospace;margin:0;list-style:none}
+</style>
+</head>
+<body data-page="case-studies.html">
+<main id="main">
+  <section class="proj-head"><div class="container">
+    <a class="back" href="case-studies.html">← Back to case studies</a>
+    <h1>Leverage Data Warehouse Architecture for AI Enabled Scalable Reporting</h1>
+    <p class="lede">Bridging multiple data sources into a single, unified view, through medallion architecture.</p>
+    <dl class="facts"><div><dt>Client</dt><dd>Mid-size company, Manufacturing</dd></div><div><dt>Services</dt><dd>Data engineering, BI, Strategy</dd></div><div><dt>Timeline</dt><dd>6 weeks</dd></div><div><dt>Team</dt><dd>Small</dd></div></dl>
+  </div></section>
+
+  <section class="psec"><div class="container"><p class="eyebrow">Summary</p><h2>AI enabled, auto-refreshing report business leaders can count on.</h2>
+    <div class="shot shot--hero" style="margin:1.5rem 0"><img src="img/db_dashboard.png" alt="Revenue dashboard showing monthly sales by region" loading="lazy"></div>
+    <p class="lede">The outcome of this project was a dashboard that is scheduled to run daily. This dashboard was built on a data model that was developed by ingesting data from source systems, transforming the data into usable assets, and curating those assets into a targeted model. With Databricks, AI was integrated directly into the dashboard, enabling trustworthy prompt-based analytics.</p></div></section>
+
+  <section class="psec"><div class="container"><p class="eyebrow">The question</p><h2>How do we get multiple systems to talk to each other?</h2>
+    <p class="lede">Working in Odoo accounting, the team didn't have a way of viewing data without manually exporting and importing the data into Excel. This required countless cleanups, pivots, vlookups, manual checks and substantial risk of human error.</p></div></section>
+
+  <section class="psec"><div class="container"><p class="eyebrow">Inside the solution</p><h2>What I built</h2>
+    <div class="lineage" id="lineage">
+      <p class="lin-intro">The data is ingested from Odoo using a secure connection. Many models are ingested, but this is just a single example. Once the ingestion job is completed, an Extract, Transform and Load (ETL) job is run on the journal, products and customer models to clean, normalize, and enrich the data into the Silver Layer. The data is further refined through filtering journals into only sales transactions and joining products data with the sales data. Finally, we join the customer master data to the sales table to develop our gold layer data model that drives Business Inteligence assets and AI models. </p>
+      <div class="lin-stage"><svg id="lin-v" viewBox="0 0 1420 590" role="img" aria-label="Lineage diagram: three Odoo bronze tables feed four silver tables, which feed the gold g_sales_data_model and downstream consumers. Animated dots show records flowing."></svg></div>
+
+  
+      <div class="lin-bar">
+        <!-- <button class="lin-btn" id="lin-play" type="button">Pause</button> -->
+         <button class="lin-btn alt" id="lin-clear" type="button">Clear selection</button> 
+         <label> Speed <input id="lin-speed" type="range" min="0.4" max="2.5" step="0.1" value="1"></label>
+        <div class="lin-key"><span><i style="background:var(--link)"></i>Source / consumer</span><span><i style="background:var(--bronze)"></i>Bronze</span><span><i style="background:var(--silver)"></i>Silver</span><span><i style="background:var(--gold)"></i>Gold</span></div>
+      </div>
+      <div class="lin-info" id="lin-info" aria-live="polite"><div class="lin-title">Select a table</div><p>Click or tab to any box to see its columns and trace its lineage. Press Escape to clear.</p></div>
+    </div>
+  </div></section>
+
+  <section class="psec"><div class="container"><h2>Approach</h2>
+    <p class="lede">A rock-solid, scalable solution must start with a robust data architecture. To reach the deliverable - an AI--enabled dashboard - we needed to ensure data quality, consistency, and accessibility across all touchpoints. </p>
+    <p class="lede">- Decide on the medallion architecture</p>
+    <p class="lede">- Engineer the ingestion pipeline out of the source systems</p>
+    <p class="lede">- Engineer silver tables based on business objects</p>
+    <p class="lede">- Build a gold-layer data model tailored to revenue report to build visuals and provide direction for the AI model</p>
+  
+  </div></section>
+
+  <div class="container next"><a href="customer-dashboard.html">← Unified Customer Dashboard</a><a href="data-strategy-roadmap.html">Data Strategy Roadmap →</a></div>
+
+
+</main>
+<script src="js/main.js"></script>
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg",svg=document.getElementById("lin-v");
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+var TH=70,W=190,DY=70;
+function T(id,x,cy,layer,t,sch,cols,list,desc){cy+=DY;return{id:id,x:x,y:cy-TH/2,w:W,h:TH,cy:cy,layer:layer,t:t,sch:sch,cols:cols,list:list,desc:desc,n:0}}
+function A(id,x,cy,t,desc){cy+=DY;return{id:id,x:x,y:cy-25,w:130,h:50,cy:cy,layer:"link",t:t,asset:1,desc:desc,n:0}}
+var N={
+ p1:A("p1",10,95,"Odoo Journal Model","Upstream assets that write Odoo journal data into the bronze layer."),
+ p2:A("p2",10,265,"Odoo Product Model","Upstream assets that write Odoo product data into the bronze layer."),
+ p3:A("p3",10,455,"Odoo Customer Model","Upstream assets that write Odoo customer data into the bronze layer."),
+ jle:T("jle",190,95,"bronze","journal_line_entries","bronze_odoo",125,["id","display_name","product_id","consolidation_rate","consolidation_currency_id","analytic_distribution","analytic_precision"],"Raw journal line entries from Odoo, kept with all 125 source columns."),
+ prd:T("prd",190,265,"bronze","products","bronze_odoo",125,["id","display_name","document_count","activity_ids","activity_state","activity_user_id","activity_type_id"],"Raw product records from Odoo, kept with all 125 source columns."),
+ cac:T("cac",190,455,"bronze","customer_accounts","bronze_odoo",193,["id","display_name","activity_ids","activity_state","activity_user_id","activity_type_id","activity_type_icon","activity_date_deadline"],"Raw customer accounts from Odoo, kept with all 193 source columns."),
+ sjl:T("sjl",480,95,"silver","s_journal_lines","silver_journal",10,["line_item_id","journal_dt","invoice_dt","product_id","journal_account_id_nbr","journal_id","customer_id","debit"],"Narrows 125 raw columns to the 10 the model needs, with consistent naming."),
+ spr:T("spr",480,265,"silver","s_products","silver_products",4,["product_id","product_nm","price","audit_etl_timestamp"],"Narrows 125 raw columns to 4: product id, name, price and an ETL audit timestamp."),
+ scm:T("scm",760,455,"silver","s_customer_master","silver_customer",9,["customer_id","customer_name","parent_id","address","address_2","zipcode","city","state"],"Narrows 193 raw columns to 9 customer attributes, including name, parent and address."),
+ sse:T("sse",760,180,"silver","s_sales_entries","silver_sales",8,["line_item_id","customer_id","journal_dt","invoice_dt","product_nm","sales_amt","units_sold","audit_etl_timestamp"],"Combines journal lines with product details into one sales record per line item."),
+ gsm:T("gsm",1040,280,"gold","g_sales_data_model","gold_sales",7,["line_item_id","invoice_dt","product_id","sales_amt","units_sold","customer_name","audit_etl_timestamp"],"The business-ready sales model, with customer names joined in. This is what downstream consumers read."),
+ c1:A("c1",1280,280,"Assets that read data","The Sales Dashboard is currently the only consumer of the gold model, but more assets can be added as needed.")
+};
+var R=[["p1","jle","sjl","sse","gsm","c1"],["p2","prd","spr","sse","gsm","c1"],["p3","cac","scm","gsm","c1"]];
+var COL={link:"var(--link)",bronze:"var(--bronze)",silver:"var(--silver)",gold:"var(--gold)"};
+// column headers
+[["Producers",10,140,"link","Systems that write raw Odoo data into the lake."],["Bronze",190,380,"bronze","Raw Odoo extracts, kept as received."],["Silver",480,950,"silver","Cleaned tables narrowed to the columns the model needs."],["Gold",1040,1230,"gold","Business-ready sales model."],["Consumers",1280,1410,"link","Assets that read the gold model."]].forEach(function(h){
+  var t=el("text",{x:h[1],y:30,"font-size":13,"font-weight":600,"letter-spacing":".08em"});t.textContent=h[0].toUpperCase();t.setAttribute("class","mut");
+  el("rect",{x:h[1],y:38,width:h[2]-h[1],height:3,rx:1.5,fill:COL[h[3]]});
+  var fo=el("foreignObject",{x:h[1],y:48,width:h[2]-h[1],height:72});
+  var d=document.createElementNS("http://www.w3.org/1999/xhtml","div");d.className="hd";d.textContent=h[4];fo.appendChild(d);
+});
+function bez(a,b){var x1=a.x+a.w,x2=b.x,d=(x2-x1)/2;return[x1,a.cy,x1+d,a.cy,x2-d,b.cy,x2,b.cy]}
+function pt(c,t){var u=1-t;return[u*u*u*c[0]+3*u*u*t*c[2]+3*u*t*t*c[4]+t*t*t*c[6],u*u*u*c[1]+3*u*u*t*c[3]+3*u*t*t*c[5]+t*t*t*c[7]]}
+var edges={};
+R.forEach(function(r){for(var i=0;i<r.length-1;i++){var k=r[i]+">"+r[i+1];if(!edges[k]){var c=bez(N[r[i]],N[r[i+1]]);edges[k]=el("path",{"class":"edge",d:"M"+c[0]+","+c[1]+" C"+c[2]+","+c[3]+" "+c[4]+","+c[5]+" "+c[6]+","+c[7],fill:"none",stroke:"var(--line)","stroke-width":2})}}});
+var info=document.getElementById("lin-info"),sel=null,gs={},cnt={};
+Object.keys(N).forEach(function(id){
+  var n=N[id],g=el("g",{"class":"node",tabindex:0,role:"button","aria-label":n.t+(n.sch?" ("+n.sch+")":"")});gs[id]=g;
+  el("rect",{"class":"box",x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:"var(--surface)",stroke:n.asset?"var(--line)":COL[n.layer],"stroke-width":n.asset?1.5:2},g);
+  if(!n.asset){
+    el("rect",{x:n.x+1,y:n.y+10,width:5,height:n.h-20,rx:2,fill:COL[n.layer]},g);
+    var a=el("text",{x:n.x+18,y:n.y+26,"font-size":15,"font-weight":700},g);a.textContent=n.t;
+    var b=el("text",{x:n.x+18,y:n.y+44,"font-size":12},g);b.textContent=n.sch+" \u00b7 "+n.cols+" cols";b.setAttribute("class","mut");
+    //cnt[id]=el("text",{x:n.x+18,y:n.y+60,"font-size":11.5},g);cnt[id].textContent="0 records";cnt[id].setAttribute("class","mut");
+  }else{
+    var w1=el("text",{x:n.x+n.w/2,y:n.y+22,"text-anchor":"middle","font-size":12.5,"font-weight":600},g);w1.textContent=n.t.split(" ").slice(0,2).join(" ");
+    var w2=el("text",{x:n.x+n.w/2,y:n.y+39,"text-anchor":"middle","font-size":12.5,"font-weight":600},g);w2.textContent=n.t.split(" ").slice(2).join(" ");
+  }
+  g.addEventListener("click",function(){pick(id)});
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(id)}});
+});
+var layer=el("g",{});
+// routes -> polylines
+var routes=R.map(function(ids){
+  var pts=[],at=[];
+  ids.forEach(function(id,i){
+    var n=N[id],first=i===0,end=i===ids.length-1;at.push(pts.length);pts.push([first?n.x+n.w/2:n.x,n.cy]);if(!end)pts.push([n.x+n.w,n.cy]);
+    if(i<ids.length-1){var c=bez(n,N[ids[i+1]]);for(var k=1;k<16;k++)pts.push(pt(c,k/16))}
+  });
+  var L=[0];for(var j=1;j<pts.length;j++)L.push(L[j-1]+Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]));
+  return{ids:ids,pts:pts,L:L,at:at,total:L[L.length-1]};
+});
+function active(){return sel?routes.filter(function(r){return r.ids.indexOf(sel)>-1}):routes}
+function apply(){
+  var nodes={},ed={};
+  active().forEach(function(r){r.ids.forEach(function(id,i){nodes[id]=1;if(i)ed[r.ids[i-1]+">"+id]=1})});
+  Object.keys(gs).forEach(function(id){gs[id].style.opacity=nodes[id]?1:.22;gs[id].setAttribute("class",id===sel?"node sel":"node")});
+  Object.keys(edges).forEach(function(k){edges[k].style.opacity=ed[k]?1:.2;edges[k].setAttribute("stroke",sel&&ed[k]?"var(--muted)":"var(--line)")});
+}
+function mk(tag,txt,p){var e=document.createElement(tag);if(txt)e.textContent=txt;p.appendChild(e);return e}
+function names(ids){return ids.filter(function(id){return!N[id].asset}).map(function(id){return N[id].t}).join(", ")}
+function panel(){
+  info.innerHTML="";
+  if(!sel){mk("div","Select a table",info).className="lin-title";mk("p","Click or tab to any box to see its columns and trace its lineage. Press Escape to clear.",info);info.style.borderLeftColor="var(--gold)";return}
+  var n=N[sel];info.style.borderLeftColor=COL[n.layer];
+  mk("div",n.t,info).className="lin-title";
+  if(!n.asset)mk("code","demo_company."+n.sch+"."+n.t,info);
+  mk("p",n.desc,info);
+  if(n.list){var p=mk("p","",info);p.innerHTML="<b>"+n.cols+" columns</b>"+(n.cols>n.list.length?" (a sample is shown)":"");var ul=mk("ul","",info);ul.className="lin-tags";n.list.forEach(function(c){mk("li",c,ul)})}
+  var up=[],dn=[];
+  active().forEach(function(r){var i=r.ids.indexOf(sel);r.ids.slice(0,i).forEach(function(x){if(up.indexOf(x)<0)up.push(x)});r.ids.slice(i+1).forEach(function(x){if(dn.indexOf(x)<0)dn.push(x)})});
+  var ux=names(up),dx=names(dn);
+  if(ux){var a=mk("p","",info);a.innerHTML="<b>Upstream:</b> ";a.appendChild(document.createTextNode(ux))}
+  if(dx){var b=mk("p","",info);b.innerHTML="<b>Downstream:</b> ";b.appendChild(document.createTextNode(dx))}
+}
+function pick(id){sel=(sel===id)?null:id;apply();panel()}
+document.getElementById("lin-clear").addEventListener("click",function(){sel=null;apply();panel()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sel){sel=null;apply();panel()}});
+// particles
+var P=[],S={i:0,ok:0},last=0,acc=0,running=true,visible=false,looping=false;
+var speed=document.getElementById("lin-speed"),play=document.getElementById("lin-play");
+function spawn(){
+  var a=active(),r=a[Math.floor(Math.random()*a.length)];
+  var c=el("circle",{r:6,cx:r.pts[0][0],cy:r.pts[0][1]},layer);
+  P.push({r:r,d:0,k:0,ni:0,c:c});S.i++;
+}
+function color(x){return x<190?"var(--link)":x<480?"var(--bronze)":x<1040?"var(--silver)":x<1280?"var(--gold)":"var(--link)"}
+function tick(ts){
+  if(!visible){looping=false;return}
+  var dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  if(running){
+    var s=parseFloat(speed.value);acc+=dt*s;
+    while(acc>0.3){acc-=0.3;spawn()}
+    for(var n=P.length-1;n>=0;n--){
+      var q=P[n],r=q.r;q.d+=dt*190*s;
+      if(q.d>=r.total){S.ok++;layer.removeChild(q.c);P.splice(n,1);continue}
+      while(q.ni<r.ids.length&&q.d>=r.L[r.at[q.ni]]){var nd=N[r.ids[q.ni]];nd.n++;if(cnt[nd.id])cnt[nd.id].textContent=nd.n+" records";q.ni++}
+      while(r.L[q.k+1]<q.d)q.k++;
+      var f=(q.d-r.L[q.k])/(r.L[q.k+1]-r.L[q.k]),a=r.pts[q.k],b=r.pts[q.k+1],x=a[0]+(b[0]-a[0])*f;
+      q.c.setAttribute("cx",x);q.c.setAttribute("cy",a[1]+(b[1]-a[1])*f);q.c.style.fill=color(x);
+    }
+              }
+  requestAnimationFrame(tick);
+}
+//play.addEventListener("click",function(){running=!running;play.textContent=running?"Pause":"Play"});
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){running=false;play.textContent="Play"}
+apply();
+var root=document.getElementById("lineage");
+function setVis(v){visible=v;if(v&&!looping){looping=true;last=performance.now();requestAnimationFrame(tick)}}
+if(window.IntersectionObserver)new IntersectionObserver(function(en){setVis(en[0].isIntersecting)},{threshold:.1}).observe(root);else setVis(true);
+})();
+</script>
+</body>
+</html>
